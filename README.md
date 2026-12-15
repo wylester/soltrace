@@ -64,20 +64,26 @@ Python 3.14.5, Python standard-library HTTP server and `unittest`, vanilla HTML/
 
 Use Python 3.14.5. Live scanning needs network access to Solana RPC and a CoinGecko Pro key for USD valuations. AI reports optionally use an OpenRouter key and network access to OpenRouter.
 
-Clone the repository when its public URL is available, or start from an existing checkout. Replace `<repository-url>` with the actual Git remote.
+Clone the public repository and enter the project directory.
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/wylester/soltrace.git
+Set-Location soltrace
 ```
 
 From the project root on Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
+```
+
+Before a live run, set `COINGECKO_API_KEY` in your local `.env`. Set `OPENROUTER_API_KEY` only if you want AI reports. Keep `.env` local.
+
+```powershell
 python -B web_server.py --port 8765
 ```
 
-Before a live run, set `COINGECKO_API_KEY` in your local `.env`. Set `OPENROUTER_API_KEY` only if you want AI reports. Keep `.env` local. Open [the dashboard](http://127.0.0.1:8765/).
+Open [the dashboard](http://127.0.0.1:8765/).
 
 ```powershell
 python -B main.py --wallet EMeWnq5NMc5c5TZVqmdghSBGc7x8rMMzMss5rP8i1hgj --threshold-usd 0.01 --limit 10
@@ -102,9 +108,9 @@ The transfer occurred on November 20, 2026 (UTC). The December 15 scan used its 
 
 ## Public Demo
 
-The static demo in `docs/` replays the archived verification above. It needs no API keys or live API calls. The Python application provides live scanning locally.
+[Open the public SolTrace replay](https://wylester.github.io/soltrace/). The static demo in `docs/` replays the archived verification above. It needs no API keys or live API calls. The Python application provides live scanning locally.
 
-To try the replay locally, run `python -B -m http.server 8768 --bind 127.0.0.1 --directory docs`, then open [the local replay](http://127.0.0.1:8768/). The GitHub Pages link will be added after publication.
+To try the replay locally, run `python -B -m http.server 8768 --bind 127.0.0.1 --directory docs`, then open [the local replay](http://127.0.0.1:8768/).
 
 ## Screenshots
 
