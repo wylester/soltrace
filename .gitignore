@@ -31,3 +31,7 @@ logs/
 tmp/
 temp/
 
+
+# Local delivery artifacts
+/dev006-live-result.json
+/output/

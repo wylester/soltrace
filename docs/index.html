@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolTrace | Verified scan replay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./replay.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner"><a class="brand" href="./">Sol<span>Trace</span></a><span class="mode">Archived replay · Dec 15, 2026</span></div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow" id="replay-label">Replay of a verified scan · Dec 15, 2026</p>
+      <h1 id="title">Evidence-first Solana<br>Research Agent</h1>
+      <p class="tagline">Evidence before inference.</p>
+      <p>This public demo replays a previously verified scan. Live scanning is available in the local application.</p>
+      <button id="replay" type="button">Replay verified scan</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <div id="results" hidden>
+      <section class="card" aria-labelledby="transfer-title">
+        <div class="heading"><h2 id="transfer-title">Native SOL transfer</h2><span id="coverage" class="pill"></span></div>
+        <dl id="transfer-metrics" class="metrics"></dl>
+        <p class="meta" id="transaction-time"></p>
+        <p class="meta">Monitored wallet <span id="wallet" class="mono"></span></p>
+        <p class="meta">Transaction <a id="explorer" class="mono" target="_blank" rel="noopener noreferrer"></a></p>
+      </section>
+      <section class="card" aria-labelledby="market-title">
+        <div class="heading"><h2 id="market-title">CoinGecko market snapshot</h2><span id="freshness" class="pill"></span></div>
+        <dl id="market-metrics" class="metrics"></dl>
+        <p id="market-time" class="meta"></p>
+        <p class="meta">USD estimate uses the price at scan time. The USD value at transaction time is unknown.</p>
+        <a href="https://www.coingecko.com/en/api">Data provided by CoinGecko API</a>
+      </section>
+      <section class="card" aria-labelledby="report-title">
+        <div class="heading"><h2 id="report-title">AI research brief</h2><span id="model" class="pill"></span></div>
+        <p class="meta">Original Chinese report from the verified scan.</p>
+        <div id="report" class="report" lang="zh-CN"></div>
+      </section>
+      <section class="card" aria-labelledby="evidence-title">
+        <div class="heading"><h2 id="evidence-title">Evidence &amp; JSON</h2><span class="pill">Archived evidence</span></div>
+        <p class="meta">E1 Solana RPC · E2 CoinGecko · E3 Local valuation · E4 Evidence limits. The JSON preserves the original live scan mode.</p>
+        <details><summary>View evidence JSON</summary><pre id="evidence"></pre></details>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Public replay uses one archived scan.</span><a href="https://www.coingecko.com/en/api">Data provided by CoinGecko API</a></footer>
+</body>
+</html>

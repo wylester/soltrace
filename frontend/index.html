@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Long Tail · Solana 转账监控</title>
+  <title>SolTrace · Solana 转账监控</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Long Tail</span></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SolTrace</span></div>
       <div class="network"><span aria-hidden="true"></span> Solana 主网</div>
     </div>
   </header>
   <main class="workspace">
     <div class="page-heading">
-      <div><h1>钱包转账监控</h1><p>扫描近期已最终确认的交易，查看原生 SOL 转账、美元估值与证据研报。</p></div>
+      <div><h1>钱包转账监控</h1><p lang="en"><strong>Evidence-first Solana Research Agent</strong> · Evidence before inference.</p><p>扫描近期已最终确认的交易，查看原生 SOL 转账、美元估值与证据研报。</p></div>
       <span class="mode-label">手动扫描</span>
     </div>
     <div class="layout">
@@ -46,6 +46,7 @@
             <div class="metric card"><span>24 小时成交量</span><strong id="market-volume">—</strong></div>
           </div>
           <p id="market-time" class="meta">价格更新时间与行情查询时间将在扫描后显示。</p>
+          <p class="meta"><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" lang="en">Data provided by CoinGecko API</a></p>
         </section>
         <section class="card activity" aria-labelledby="activity-title">
           <div class="panel-header"><h2 id="activity-title">原生 SOL 转账</h2><span class="pill neutral" id="activity-count">0 条</span></div>

@@ -1,0 +1,105 @@
+{
+  "mode": "archived_scan_replay",
+  "queried_at": 1797335831,
+  "coverage": {
+    "requested": 10,
+    "transactions_parsed": 10
+  },
+  "market_age_seconds": 11,
+  "evidence": {
+    "mode": "live",
+    "E1": {
+      "data_source": "Solana RPC",
+      "signature": "5AT4BGoHDGv5wc3ezh19FmwCTffK9aevJniPb9bgDqiWVToTLRe7FoTtsPpAkiVDXQuddRzryTdzecus6hhG6wYx",
+      "instruction_index": 5,
+      "block_time": 1795193309,
+      "source": "EMeWnq5NMc5c5TZVqmdghSBGc7x8rMMzMss5rP8i1hgj",
+      "destination": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+      "wallet_address": "EMeWnq5NMc5c5TZVqmdghSBGc7x8rMMzMss5rP8i1hgj",
+      "direction": "out",
+      "amount_lamports": 1488440,
+      "amount_sol": "0.001488440"
+    },
+    "E2": {
+      "coin_id": "solana",
+      "source": "coingecko",
+      "price_usd": "55.69",
+      "price_updated_at": 1797335833,
+      "fetched_at": 1797335844,
+      "market_cap_usd": "33164435192.745045",
+      "volume_24h_usd": "2736016427.667705",
+      "price_change_24h_pct": "-2.737840435909111"
+    },
+    "E3": {
+      "data_source": "local_deterministic_calculation",
+      "amount_usd": "0.08289122360",
+      "threshold_usd": "0.01",
+      "threshold_status": "matched",
+      "valuation_basis": "market_price_at_fetch",
+      "price_usd": "55.69",
+      "price_updated_at": 1797335833,
+      "price_fetched_at": 1797335844,
+      "market_data_source": "coingecko"
+    },
+    "E4": {
+      "limitations": [
+        "当前证据无法确认发送方、接收方或监控钱包的实际归属。",
+        "当前证据无法确认转账目的、是否发生卖出或是否涉及交易所。",
+        "当前估值依据查询时取得的价格，交易发生时的美元价值未知。"
+      ]
+    }
+  },
+  "report": {
+    "facts": [
+      {
+        "text": "交易 5AT4BGoHDGv5wc3ezh19FmwCTffK9aevJniPb9bgDqiWVToTLRe7FoTtsPpAkiVDXQuddRzryTdzecus6hhG6wYx 的顶层指令索引 5 为监控钱包转出 0.001488440 SOL，即 1488440 lamports。交易时间（UTC Unix 秒）为 1795193309。",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "实时查询使用 CoinGecko 的每 SOL 55.69 美元行情。价格更新时间为 1797335833，行情查询时间为 1797335844（均为 UTC Unix 秒）。",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "按查询时取得的行情，转账估值为 0.08289122360 美元，阈值为 0.01 美元，已达到阈值（matched）。",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      }
+    ],
+    "inferences": [
+      {
+        "text": "按本次监控条件，这笔转账值得纳入观察记录。",
+        "evidence_ids": [
+          "E1",
+          "E3"
+        ]
+      },
+      {
+        "text": "在同一价格快照下，此估值可用于比较不同原生 SOL 转账的规模。",
+        "evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "现有证据只支持资金流向判断，交易动机仍需其他证据。",
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ]
+      }
+    ],
+    "unknowns": [
+      "当前证据无法确认发送方、接收方或监控钱包的实际归属。",
+      "当前证据无法确认转账目的、是否发生卖出或是否涉及交易所。",
+      "当前估值依据查询时取得的价格，交易发生时的美元价值未知。"
+    ]
+  },
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}
