@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Long Tail · Solana 转账监控</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Long Tail</span></div>
+      <div class="network"><span aria-hidden="true"></span> Solana 主网</div>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="page-heading">
+      <div><h1>钱包转账监控</h1><p>扫描近期已最终确认的交易，查看原生 SOL 转账、美元估值与证据研报。</p></div>
+      <span class="mode-label">手动扫描</span>
+    </div>
+    <div class="layout">
+      <aside class="controls card">
+        <h2>扫描设置</h2>
+        <form id="scan-form">
+          <label for="wallet">钱包地址</label>
+          <textarea id="wallet" rows="2" maxlength="44" required spellcheck="false" placeholder="输入 Solana 钱包地址"></textarea>
+          <div class="field-grid">
+            <div><label for="threshold">监控阈值</label><div class="amount-field"><span aria-hidden="true">$</span><input id="threshold" aria-label="美元阈值" inputmode="decimal" value="0.01" maxlength="45" required></div></div>
+            <div><label for="limit">扫描交易数</label><select id="limit"><option value="5">5 笔</option><option value="10" selected>10 笔</option><option value="15">15 笔</option><option value="20">20 笔</option></select></div>
+          </div>
+          <label class="report-switch" for="ai"><span><strong>AI 研报</strong><small>至多为一条达标转账生成</small></span><input type="checkbox" id="ai" role="switch"></label>
+          <button type="submit" id="scan-button"><span aria-hidden="true" class="button-icon">▶</span><span id="button-label">开始扫描</span></button>
+        </form>
+        <div class="scan-status" id="scan-status" role="status" aria-live="polite"><span class="state-dot"></span><span id="status-text">等待扫描</span></div>
+        <div class="source-box"><strong>数据来源</strong><span>Solana RPC <b>·</b> CoinGecko</span><span>本地估值 <b>·</b> OpenRouter 研报</span></div>
+      </aside>
+      <div class="dashboard">
+        <section aria-labelledby="market-title">
+          <div class="section-bar"><h2 id="market-title">SOL 市场概览</h2><span id="market-status" class="pill neutral">待查询</span></div>
+          <div class="metrics">
+            <div class="metric card"><span>美元价格</span><strong id="market-price">—</strong></div>
+            <div class="metric card"><span>24 小时变化</span><strong id="market-change">—</strong></div>
+            <div class="metric card"><span>市值</span><strong id="market-cap">—</strong></div>
+            <div class="metric card"><span>24 小时成交量</span><strong id="market-volume">—</strong></div>
+          </div>
+          <p id="market-time" class="meta">价格更新时间与行情查询时间将在扫描后显示。</p>
+        </section>
+        <section class="card activity" aria-labelledby="activity-title">
+          <div class="panel-header"><h2 id="activity-title">原生 SOL 转账</h2><span class="pill neutral" id="activity-count">0 条</span></div>
+          <div class="coverage" aria-label="扫描覆盖">
+            <div><span>请求笔数</span><strong id="coverage-requested">—</strong></div>
+            <div><span>取得详情</span><strong id="coverage-fetched">—</strong></div>
+            <div><span>完成解析</span><strong id="coverage-parsed">—</strong></div>
+            <div><span>未完成</span><strong id="coverage-failed">—</strong></div>
+          </div>
+          <div class="notice" id="scan-notice" hidden></div>
+          <p class="empty" id="activity-empty">扫描后将在此显示符合解析规则的转账。</p>
+          <div class="table-wrap" id="table-wrap" hidden>
+            <table>
+              <thead><tr><th scope="col">方向</th><th scope="col">转账数量</th><th scope="col">美元估值</th><th scope="col">交易时间</th><th scope="col">阈值状态</th><th scope="col">交易签名</th></tr></thead>
+              <tbody id="transaction-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card report-card" aria-labelledby="report-title">
+          <div class="panel-header"><h2 id="report-title">AI 研报</h2><span id="report-status" class="pill neutral">未启用</span></div>
+          <p class="empty report-empty" id="report-message">启用 AI 研报后，系统会为最近一条达标的转账生成报告。</p>
+          <div id="report-columns" class="report-columns" hidden></div>
+          <div id="evidence-box" class="evidence-box" hidden><strong>证据局限</strong><ul id="evidence-limits"></ul></div>
+        </section>
+        <details class="card output" id="output" hidden>
+          <summary>查看扫描 JSON</summary><pre id="raw-json"></pre>
+        </details>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Local credentials and signing keys
+.env
+.env.*
+!.env.example
+.secrets/
+wallets/
+keypairs/
+id.json
+keypair.json
+*-keypair.json
+*.keypair.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+
+# Local logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+logs/
+tmp/
+temp/
+
